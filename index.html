@@ -78,12 +78,83 @@ The above copyright notice and this permission notice shall be included in all c
       text-align: center;
     }
 
-  .portfolio-item img {
-      margin: 0 auto;
+    /* ---- Uniform project cards (Portfolio + Business) ---- */
+    .portfolio-section .row > [class*="col-"],
+    .business-section .row > [class*="col-"] {
+      display: flex;
+      margin-bottom: 30px;
     }
 
+    .portfolio-item,
+    .business-item {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Same-size image frame on every card; screenshots fill it edge to edge */
+    .portfolio-item > a:first-of-type,
+    .business-item > a:first-of-type {
+      display: block;
+      aspect-ratio: 19 / 10;
+      overflow: hidden;
+      background: #f1f1f1;
+    }
+
+    .portfolio-item img,
     .business-item img {
-      margin: 0 auto;
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: cover;
+      object-position: top center;
+      margin: 0;
+    }
+
+    .portfolio-item .card-body,
+    .business-item .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Titles: always a 2-line slot, so 1- and 2-line titles take the same space */
+    .portfolio-item .card-body .card-title,
+    .business-item .card-body .card-title {
+      color: #343a40 !important;
+      font-weight: 700;
+      line-height: 1.3em;
+      height: 2.6em;
+      margin: 0 0 0.75rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Descriptions: fixed-height block, so text length never changes card size */
+    .portfolio-item .card-text,
+    .business-item .card-text {
+      line-height: 1.5em;
+      height: 18em; /* 12 lines: fits the longest description */
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 12;
+      line-clamp: 12;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Narrow 3-column layout (small laptops): cards are skinnier, so allow more lines */
+    @media (min-width: 992px) and (max-width: 1199px) {
+      .portfolio-item .card-text,
+      .business-item .card-text {
+        height: 21em; /* 14 lines */
+        -webkit-line-clamp: 14;
+        line-clamp: 14;
+      }
     }
 
     .business-badge {
@@ -252,8 +323,7 @@ The above copyright notice and this permission notice shall be included in all c
           <div class="col-md-6 col-lg-4">
             <div class="card portfolio-item shadow-lg">
               <a href="http://sunnysidebreakfast.isaacstanek.com/" target="_blank">
-                <img src="./assets/img/sunnyside.png" class="card-img-top img-fluid" 
-                    style="max-height:200px; object-fit:contain;" 
+                <img src="./assets/img/sunnyside.png" class="card-img-top img-fluid"
                     alt="Sunny Side Breakfast">
               </a>
               <div class="card-body text-center">
@@ -267,8 +337,7 @@ The above copyright notice and this permission notice shall be included in all c
           <div class="col-md-6 col-lg-4">
             <div class="card portfolio-item shadow-lg">
               <a href="http://weatherapp.isaacstanek.com/" target="_blank">
-                <img src="./assets/img/weatherapp.png" class="card-img-top img-fluid" 
-                    style="max-height:200px; object-fit:contain;" 
+                <img src="./assets/img/weatherapp.png" class="card-img-top img-fluid"
                     alt="Weather App">
               </a>
               <div class="card-body text-center">
@@ -282,8 +351,7 @@ The above copyright notice and this permission notice shall be included in all c
           <div class="col-md-6 col-lg-4">
             <div class="card portfolio-item shadow-lg">
               <a href="http://musicapp.isaacstanek.com/" target="_blank">
-                <img src="./assets/img/musicapp.png" class="card-img-top img-fluid" 
-                    style="max-height:200px; object-fit:contain;" 
+                <img src="./assets/img/musicapp.png" class="card-img-top img-fluid"
                     alt="Music Player">
               </a>
               <div class="card-body text-center">
@@ -298,8 +366,7 @@ The above copyright notice and this permission notice shall be included in all c
           <div class="col-md-6 col-lg-4">
             <div class="card portfolio-item shadow-lg">
               <a href="https://tempo.isaacstanek.com/" target="_blank">
-                <img src="./assets/img/tempo.png" class="card-img-top img-fluid" 
-                    style="max-height:200px; object-fit:contain;" 
+                <img src="./assets/img/tempo.png" class="card-img-top img-fluid"
                     alt="Tempo App">
               </a>
               <div class="card-body text-center">
@@ -314,8 +381,7 @@ The above copyright notice and this permission notice shall be included in all c
           <div class="col-md-6 col-lg-4">
             <div class="card portfolio-item shadow-lg">
               <a href="https://pocketfinance.isaacstanek.com" target="_blank">
-                <img src="./assets/img/pocketfinance.png" class="card-img-top img-fluid" 
-                    style="max-height:200px; object-fit:contain;" 
+                <img src="./assets/img/pocketfinance.png" class="card-img-top img-fluid"
                     alt="Pocket Finance App">
               </a>
               <div class="card-body text-center">
@@ -329,8 +395,7 @@ The above copyright notice and this permission notice shall be included in all c
           <div class="col-md-6 col-lg-4">
             <div class="card portfolio-item shadow-lg">
               <a href="https://netflix-clone.isaacstanek.com" target="_blank">
-                <img src="./assets/img/comingsoon.png" class="card-img-top img-fluid" 
-                    style="max-height:200px; object-fit:contain;" 
+                <img src="./assets/img/comingsoon.png" class="card-img-top img-fluid"
                     alt="Netflix Clone">
               </a>
               <div class="card-body text-center">
@@ -360,7 +425,6 @@ The above copyright notice and this permission notice shall be included in all c
               <span class="badge badge-pill badge-info business-badge">Business Site</span>
               <a href="https://watsonsconstructionandjunkremoval.com/" target="_blank">
                 <img src="./assets/img/watsons-construction.png" class="card-img-top img-fluid"
-                    style="max-height:200px; object-fit:contain;"
                     alt="Watsons Construction & Junk Removal">
               </a>
               <div class="card-body text-center">
@@ -377,12 +441,11 @@ The above copyright notice and this permission notice shall be included in all c
               <span class="badge badge-pill badge-info business-badge">Business Site</span>
               <a href="https://sssvisuals.isaacstanek.com/" target="_blank">
                 <img src="./assets/img/sssvisuals.png" class="card-img-top img-fluid"
-                    style="max-height:200px; object-fit:contain;"
                     alt="SSS Visuals Photography">
               </a>
               <div class="card-body text-center">
                 <a href="https://sssvisuals.isaacstanek.com/" target="_blank"><h5 class="card-title text-dark fw-bold">SSS Visuals Photography</h5></a>
-                <p class="card-text">A business website built for SSS Visuals Photography, showcasing their portfolio, services, and contact information to help attract local customers.</p>
+                <p class="card-text">A business website built for SSS Visuals Photography, showcasing their photography portfolio, session packages, and contact information in a clean, image-focused layout to help attract local clients.</p>
               </div>
             </div>
           </div>
@@ -394,7 +457,6 @@ The above copyright notice and this permission notice shall be included in all c
               <span class="badge badge-pill badge-info business-badge">Business Site</span>
               <a href="https://example-business.com/" target="_blank">
                 <img src="./assets/img/example-business.png" class="card-img-top img-fluid"
-                    style="max-height:200px; object-fit:contain;"
                     alt="Example Business">
               </a>
               <div class="card-body text-center">
